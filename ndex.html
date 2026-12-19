@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Catch — WT Assignment 2</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Neon Catch</h1>
+        <p class="subtitle">Catch Energy (+10) &amp; Stars (+30), dodge Mines (-1 life).</p>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="stat"><span>Lives</span><strong id="hud-lives">3</strong></div>
+        <div class="stat"><span>Combo</span><strong id="hud-combo">1x</strong></div>
+        <div class="stat"><span>Best</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="board-card">
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="460" height="600" aria-label="Neon Catch game canvas"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <h2 id="overlay-title">Neon Catch</h2>
+              <p id="overlay-text">Move with ←/→, A/D, or drag. Press P to pause.</p>
+              <button id="btn-start" type="button" class="primary">Start Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-left" type="button">← Left</button>
+          <button id="btn-pause" type="button">Pause (P)</button>
+          <button id="btn-right" type="button">Right →</button>
+        </div>
+        <p id="status-msg" class="status" role="status">Ready to play.</p>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Save Score</h2>
+          <form id="score-form">
+            <label for="player-name">Player Tag</label>
+            <input id="player-name" name="player" type="text" maxlength="20" placeholder="e.g. Riya" required />
+            <button type="submit" class="primary">Submit to Leaderboard</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Leaderboard</h2>
+            <button id="btn-refresh" type="button" class="small">Refresh</button>
+          </div>
+          <ol id="leaderboard-list" class="leaderboard">
+            <li>Loading scores…</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
